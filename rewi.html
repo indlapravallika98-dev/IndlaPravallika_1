@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caesar Cipher | Secure Text Tool</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #080e1d;
+    color: white;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26334b;
+    background: #0c1426;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-text {
+    color: #a5b4cc;
+    font-size: 14px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME PAGE */
+
+.home {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    background:
+    radial-gradient(circle at 50% 40%, #1e3a8a 0%, transparent 40%),
+    linear-gradient(135deg, #080e1d, #111c35);
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #3b82f6;
+    color: #93c5fd;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    background: rgba(37,99,235,0.12);
+}
+
+.home h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.home h1 span {
+    color: #60a5fa;
+}
+
+.home p {
+    color: #b5c1d5;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #2563eb66;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 65px;
+}
+
+.feature {
+    width: 190px;
+    padding: 20px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+}
+
+.feature h3 {
+    color: #60a5fa;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.feature p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* CIPHER PAGE */
+
+.tool-page {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #0b1428, #172554);
+}
+
+.container {
+    width: 100%;
+    max-width: 510px;
+    padding: 32px;
+    border-radius: 18px;
+    background: #131e32;
+    border: 1px solid #334155;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.back-btn {
+    background: transparent;
+    border: none;
+    color: #93c5fd;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.container h2 {
+    color: #60a5fa;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 13px;
+    background: #0b1425;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+textarea:focus, input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px #2563eb30;
+}
+
+.btn-group, .output-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-group button, .output-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.encode-btn {
+    background: #2563eb;
+}
+
+.decode-btn {
+    background: #475569;
+}
+
+.copy-btn {
+    background: #0891b2;
+}
+
+.clear-btn {
+    background: #be123c;
+}
+
+.btn-group button:hover, .output-buttons button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.output-box {
+    min-height: 75px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #0b1425;
+    border: 1px dashed #475569;
+    color: #67e8f9;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .container {
+        padding: 22px;
+    }
+
+    .home p {
+        font-size: 15px;
+    }
+
+    .feature {
+        width: 100%;
+        max-width: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🔐 Caesar<span>Cipher</span></div>
+    <div class="nav-text">Text Encryption Tool</div>
+</nav>
+
+<!-- HOME PAGE -->
+
+<section id="homePage" class="page active">
+    <div class="home">
+
+        <div class="home-content">
+
+            <div class="tag">WELCOME TO CAESAR CIPHER</div>
+
+            <h1>
+                Protect Your Text With
+                <span>Simple Encryption</span>
+            </h1>
+
+            <p>
+                Explore the power of classical cryptography.
+                Encrypt and decrypt your messages using the
+                Caesar Cipher technique with a simple and
+                easy-to-use interface.
+            </p>
+
+            <button class="start-btn" onclick="openTool()">
+                Get Started &nbsp; →
+            </button>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>🔒 Encryption</h3>
+                    <p>Convert normal text into coded messages.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🔓 Decryption</h3>
+                    <p>Convert encrypted text back to original text.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>⚡ Simple & Fast</h3>
+                    <p>Easy processing with instant results.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CIPHER TOOL PAGE -->
+
+<section id="toolPage" class="page">
+    <div class="tool-page">
+
+        <div class="container">
+
+            <button class="back-btn" onclick="goHome()">
+                ← Back to Home
+            </button>
+
+            <h2>Caesar Cipher Tool</h2>
+            <p class="subtitle">Encode and Decode Your Messages</p>
+
+            <label for="message">Enter Your Message</label>
+            <textarea id="message" placeholder="Type your message here..."></textarea>
+
+            <label for="shift">Shift Value</label>
+            <input type="number" id="shift" value="3" placeholder="Enter shift value">
+
+            <div class="btn-group">
+                <button class="encode-btn" onclick="processCipher(true)">
+                    🔒 Encode
+                </button>
+
+                <button class="decode-btn" onclick="processCipher(false)">
+                    🔓 Decode
+                </button>
+            </div>
+
+            <label>Result</label>
+            <div class="output-box" id="result">
+                Your output will appear here...
+            </div>
+
+            <div class="output-buttons">
+                <button class="copy-btn" onclick="copyResult()">
+                    📋 Copy Result
+                </button>
+
+                <button class="clear-btn" onclick="clearAll()">
+                    Clear
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Caesar Cipher Tool | Educational Cryptography Project
+</footer>
+
+<script>
+
+function openTool() {
+    document.getElementById("homePage").classList.remove("active");
+    document.getElementById("toolPage").classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    document.getElementById("toolPage").classList.remove("active");
+    document.getElementById("homePage").classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+function caesarCipher(text, shift, encode = true) {
+
+    if (!encode) {
+        shift = -shift;
+    }
+
+    shift = ((shift % 26) + 26) % 26;
+
+    return text.split('').map(char => {
+
+        const code = char.charCodeAt(0);
+
+        if (code >= 65 && code <= 90) {
+            return String.fromCharCode(((code - 65 + shift) % 26) + 65);
+        }
+
+        if (code >= 97 && code <= 122) {
+            return String.fromCharCode(((code - 97 + shift) % 26) + 97);
+        }
+
+        return char;
+
+    }).join('');
+}
+
+function processCipher(isEncode) {
+
+    const message = document.getElementById("message").value;
+    const shift = parseInt(document.getElementById("shift").value, 10) || 0;
+    const result = document.getElementById("result");
+
+    if (!message.trim()) {
+        result.textContent = "Please enter a message.";
+        return;
+    }
+
+    result.textContent = caesarCipher(message, shift, isEncode);
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result === "Your output will appear here..." ||
+        result === "Please enter a message.") {
+        alert("No result available!");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+        .then(() => alert("Result copied successfully!"))
+        .catch(() => alert("Unable to copy result."));
+}
+
+function clearAll() {
+
+    document.getElementById("message").value = "";
+    document.getElementById("shift").value = 3;
+    document.getElementById("result").textContent =
+        "Your output will appear here...";
+}
+
+</script>
+
+</body>
+</html>
